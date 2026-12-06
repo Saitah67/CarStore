@@ -36,7 +36,7 @@ function Signin() {
       {loading}
       {error}
 
-      <div className='col-md-6 card shadow m-2 p-4 bg-success'>
+      <div className='col-md-6 card shadow m-2 p-4'>
         <h1>Signin</h1>
 
         <form onSubmit={handleSignin}>

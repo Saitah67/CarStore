@@ -41,7 +41,7 @@ function Signup() {
     <div className='row justify-content-center'>
       <Navbar />
 
-      <div className='col-md-6 card shadow m-2 p-4 bg-success'>
+      <div className='col-md-6 card shadow m-2 p-4'>
         <h1>Signup</h1>
 
         {loading}<br />

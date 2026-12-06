@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom'
 import Navbar from './Navbar'
 import { supabase } from '../supabaseClient'
 import { PAYMENT_PHONE } from '../config'
+import { removeFromCart } from './cart'
 
 const MpesaPayment = () => {
   const location = useLocation()
@@ -21,6 +22,7 @@ const MpesaPayment = () => {
   const handleSubmit = async (e) => {
     e.preventDefault()
     setError("")
+    setSuccess("")
     setLoading("Submitting your payment details...")
 
     const { error } = await supabase.rpc('place_order', {
@@ -39,6 +41,7 @@ const MpesaPayment = () => {
       return
     }
 
+    if (location.state?.fromCart) removeFromCart(car.id)
     setSuccess("Thank you! We received your payment details and will confirm your order shortly.")
   }
 
@@ -46,8 +49,8 @@ const MpesaPayment = () => {
     <div className='row justify-content-center mt-2'>
       <Navbar />
 
-      {loading}
-      {error}
+      {loading && <p className="container" role="status">{loading}</p>}
+      {error && <div className="container alert alert-danger" role="alert">{error}</div>}
 
       <div className='col-md-6 card shadow m-2 p-4 bg-success text-light mb-2'>
         <h3>PAY WITH M-PESA</h3>

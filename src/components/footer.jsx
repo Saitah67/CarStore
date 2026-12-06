@@ -1,6 +1,6 @@
 const Footer = () => {
   return (
-    <footer className="bg-secondary text-light mt-5">
+    <footer className="bg-warning text-dark mt-5">
       <div className="container py-4">
         <div className="row">
 
@@ -37,7 +37,7 @@ const Footer = () => {
 
       {/* Bottom Bar */}
       <div className="bg-success text-right py-2">
-        <small>© {new Date().getFullYear()} CarVista. All rights reserved.</small>
+        <small>© {new Date().getFullYear()} CarStore Saitah. All rights reserved.</small>
       </div>
     </footer>
   )

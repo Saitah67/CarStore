@@ -2,9 +2,12 @@
 import { NavLink, useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { supabase } from "../supabaseClient";
+import { getCart } from "./cart";
 
 function Navbar() {
   const [user, setUser] = useState(null);
+  const [isAdmin, setIsAdmin] = useState(false);
+  const [cartCount, setCartCount] = useState(getCart().length);
   const navigate = useNavigate();
 
   // Supabase is the single source of truth for who is signed in
@@ -18,6 +21,27 @@ function Navbar() {
     });
 
     return () => listener.subscription.unsubscribe();
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+    setIsAdmin(false);
+    if (user) {
+      supabase.rpc("is_admin").then(({ data, error }) => {
+        if (active && !error) setIsAdmin(Boolean(data));
+      });
+    }
+    return () => { active = false; };
+  }, [user]);
+
+  useEffect(() => {
+    const updateCount = () => setCartCount(getCart().length);
+    window.addEventListener("carvista-cart-change", updateCount);
+    window.addEventListener("storage", updateCount);
+    return () => {
+      window.removeEventListener("carvista-cart-change", updateCount);
+      window.removeEventListener("storage", updateCount);
+    };
   }, []);
 
   const handleLogout = async () => {
@@ -53,10 +77,14 @@ function Navbar() {
           </li>
 
           <li className="nav-item">
-            <NavLink to="/addcars" className="nav-link">
-              Add Cars
-            </NavLink>
+            <NavLink to="/cart" className="nav-link">Cart ({cartCount})</NavLink>
           </li>
+          <li className="nav-item">
+            <NavLink to="/contact" className="nav-link">Contact</NavLink>
+          </li>
+          {isAdmin && <li className="nav-item">
+            <NavLink to="/admin" className="nav-link">Admin dashboard</NavLink>
+          </li>}
 
           {/* Conditional Rendering */}
           {user ? (
