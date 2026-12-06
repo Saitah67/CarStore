@@ -59,7 +59,7 @@ function Signup() {
             onChange={(e) => setPassword(e.target.value)} /><br /><br />
           <input type="submit" value="Signup" disabled={!!loading} className='btn btn-primary w-75' /><br /><br />
 
-          Already have an account? <Link to='/signin' className='text-light'>Signin</Link>
+          Already have an account? <Link to='/signin' className='text-secondary'>Signin</Link>
         </form>
       </div>
     </div>

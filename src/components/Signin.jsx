@@ -45,7 +45,7 @@ function Signin() {
           <input type="password" placeholder='Password' className='form-control' required
             onChange={(e) => setPassword(e.target.value)} /><br /><br />
           <input type="submit" value={loading ? "Login..." : "Signin"} disabled={!!loading} className='btn btn-primary w-75' /><br /><br />
-          Dont have an account? <Link to="/Signup" className='text-light'>Signup</Link>
+          Dont have an account? <Link to="/Signup" className='text-secondary'>Signup</Link>
         </form>
       </div>
     </div>

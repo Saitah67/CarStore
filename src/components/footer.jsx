@@ -36,7 +36,7 @@ const Footer = () => {
       </div>
 
       {/* Bottom Bar */}
-      <div className="bg-success text-right py-2">
+      <div className="bg-success text-right py-2 text-light text-center">
         <small>© {new Date().getFullYear()} CarStore Saitah. All rights reserved.</small>
       </div>
     </footer>
